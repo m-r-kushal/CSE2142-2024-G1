@@ -2,44 +2,55 @@
 import java.io.*;
 import java.util.*;
 
+/**
+ * Command-line tool that manages a comma-separated list of employee names
+ * stored in a single-line data file (see Constants.FILE_NAME).
+ */
 public class EmployeeManager {
     public static void main(String[] args) {
-        // Check arguments
+        // Exactly one argument (the command) is required
         if (args.length != 1) {
             System.out.println(Constants.USAGE);
             return;
         }
-        if (args[0].equals(Constants.LIST)) {
+        String command = args[0];
+
+        if (command.equals(Constants.LIST)) {
+            // l: print every employee on its own line
             System.out.println(Constants.LOADING_DATA);
             try {
-                for (String employee : readFile().split(Constants.DELIMITER)) {
+                for (String employee : readEmployeeData().split(Constants.DELIMITER)) {
                     System.out.println(employee);
                 }
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].equals(Constants.SHOW_RANDOM)) {
+        } else if (command.equals(Constants.SHOW_RANDOM)) {
+            // s: print the raw data, then one randomly chosen employee
             System.out.println(Constants.LOADING_DATA);
             try {
-                String line = readFile();
-                System.out.println(line);
-                String[] employees = line.split(Constants.DELIMITER);
+                String employeeData = readEmployeeData();
+                System.out.println(employeeData);
+                String[] employees = employeeData.split(Constants.DELIMITER);
                 System.out.println(employees[new Random().nextInt(employees.length)]);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].startsWith(Constants.ADD)) {
+        } else if (command.startsWith(Constants.ADD)) {
+            // +name: append a new employee to the end of the file
             System.out.println(Constants.LOADING_DATA);
             try {
-                writeFile(Constants.APPEND_DELIMITER + args[0].substring(1), true);
+                writeEmployeeData(Constants.APPEND_DELIMITER + command.substring(1), true);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].startsWith(Constants.SEARCH)) {
+        } else if (command.startsWith(Constants.SEARCH)) {
+            // ?name: report whether the employee exists
             System.out.println(Constants.LOADING_DATA);
             try {
-                String searchName = args[0].substring(1);
-                if (Arrays.asList(readFile().split(Constants.DELIMITER)).contains(searchName)) {
+                String searchName = command.substring(1);
+                List<String> employees = Arrays.asList(readEmployeeData().split(Constants.DELIMITER));
+                if (employees.contains(searchName)) {
                     System.out.println(Constants.EMPLOYEE_FOUND);
                 } else {
                     System.out.println(Constants.EMPLOYEE_NOT_FOUND);
@@ -47,45 +58,50 @@ public class EmployeeManager {
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].equals(Constants.COUNT)) {
+        } else if (command.equals(Constants.COUNT)) {
+            // c: count the employees in the file
             System.out.println(Constants.LOADING_DATA);
             try {
-                int wordCount = readFile().split(Constants.DELIMITER).length;
-                System.out.println(wordCount + Constants.WORDS_FOUND);
+                int employeeCount = readEmployeeData().split(Constants.DELIMITER).length;
+                System.out.println(employeeCount + Constants.WORDS_FOUND);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].startsWith(Constants.UPDATE)) {
+        } else if (command.startsWith(Constants.UPDATE)) {
+            // uname: replace every matching employee with Constants.UPDATED_VALUE
             System.out.println(Constants.LOADING_DATA);
             try {
-                String[] employees = readFile().split(Constants.DELIMITER);
-                String nameToUpdate = args[0].substring(1);
+                String[] employees = readEmployeeData().split(Constants.DELIMITER);
+                String nameToUpdate = command.substring(1);
                 for (int index = 0; index < employees.length; index++) {
                     if (employees[index].equals(nameToUpdate)) {
                         employees[index] = Constants.UPDATED_VALUE;
                     }
                 }
-                writeFile(String.join(Constants.DELIMITER, employees), false);
+                writeEmployeeData(String.join(Constants.DELIMITER, employees), false);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_UPDATED);
-        } else if (args[0].startsWith(Constants.DELETE)) {
+        } else if (command.startsWith(Constants.DELETE)) {
+            // dname: remove the first matching employee
             System.out.println(Constants.LOADING_DATA);
             try {
-                List<String> employeeList = new ArrayList<>(
-                        Arrays.asList(readFile().split(Constants.DELIMITER)));
-                employeeList.remove(args[0].substring(1));
-                writeFile(String.join(Constants.DELIMITER, employeeList), false);
+                List<String> employees = new ArrayList<>(
+                        Arrays.asList(readEmployeeData().split(Constants.DELIMITER)));
+                employees.remove(command.substring(1));
+                writeEmployeeData(String.join(Constants.DELIMITER, employees), false);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_DELETED);
         } else {
-            System.out.println(Constants.INVALID_ARGUMENT + args[0]);
+            // Unknown command
+            System.out.println(Constants.INVALID_ARGUMENT + command);
             System.out.println(Constants.USAGE);
         }
     }
 
-    private static String readFile() throws IOException {
+    /** Reads the single line of comma-separated employee names from the data file. */
+    private static String readEmployeeData() throws IOException {
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(
                         new FileInputStream(Constants.FILE_NAME)))) {
@@ -93,7 +109,8 @@ public class EmployeeManager {
         }
     }
 
-    private static void writeFile(String content, boolean append) throws IOException {
+    /** Writes content to the data file, appending if append is true, otherwise overwriting it. */
+    private static void writeEmployeeData(String content, boolean append) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(
                 new FileWriter(Constants.FILE_NAME, append))) {
             writer.write(content);
