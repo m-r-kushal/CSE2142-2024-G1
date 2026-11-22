@@ -15,6 +15,7 @@ public class Constants {
     public static final String DELETE = "d";
 
     // Messages
+    public static final String INVALID_ARGUMENT = "Invalid argument: ";
     public static final String USAGE = "Usage: java EmployeeManager <l|s|c|+name|?name|uname|dname>";
     public static final String LOADING_DATA = "Loading data ...";
     public static final String DATA_LOADED = "Data Loaded.";
