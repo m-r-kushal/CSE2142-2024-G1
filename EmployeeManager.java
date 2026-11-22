@@ -12,9 +12,7 @@ public class EmployeeManager {
         if (args[0].equals(Constants.LIST)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String line = readFile();
-                String[] employees = line.split(Constants.DELIMITER);
-                for (String employee : employees) {
+                for (String employee : readFile().split(Constants.DELIMITER)) {
                     System.out.println(employee);
                 }
             } catch (Exception exception) {
@@ -26,25 +24,21 @@ public class EmployeeManager {
                 String line = readFile();
                 System.out.println(line);
                 String[] employees = line.split(Constants.DELIMITER);
-                Random random = new Random();
-                int randomIndex = random.nextInt(employees.length);
-                System.out.println(employees[randomIndex]);
+                System.out.println(employees[new Random().nextInt(employees.length)]);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
         } else if (args[0].contains(Constants.ADD)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String newEmployee = args[0].substring(1);
-                writeFile(Constants.APPEND_DELIMITER + newEmployee, true);
+                writeFile(Constants.APPEND_DELIMITER + args[0].substring(1), true);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
         } else if (args[0].contains(Constants.SEARCH)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String line = readFile();
-                String[] employees = line.split(Constants.DELIMITER);
+                String[] employees = readFile().split(Constants.DELIMITER);
                 boolean found = false;
                 String searchName = args[0].substring(1);
                 for (int index = 0; index < employees.length && !found; index++) {
@@ -59,8 +53,7 @@ public class EmployeeManager {
         } else if (args[0].contains(Constants.COUNT)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String line = readFile();
-                char[] characters = line.toCharArray();
+                char[] characters = readFile().toCharArray();
                 boolean inWord = false;
                 int wordCount = 0;
                 for (char character : characters) {
@@ -80,8 +73,7 @@ public class EmployeeManager {
         } else if (args[0].contains(Constants.UPDATE)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String line = readFile();
-                String[] employees = line.split(Constants.DELIMITER);
+                String[] employees = readFile().split(Constants.DELIMITER);
                 String nameToUpdate = args[0].substring(1);
                 for (int index = 0; index < employees.length; index++) {
                     if (employees[index].equals(nameToUpdate)) {
@@ -95,11 +87,9 @@ public class EmployeeManager {
         } else if (args[0].contains(Constants.DELETE)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String line = readFile();
-                String[] employees = line.split(Constants.DELIMITER);
-                String nameToDelete = args[0].substring(1);
-                List<String> employeeList = new ArrayList<>(Arrays.asList(employees));
-                employeeList.remove(nameToDelete);
+                List<String> employeeList = new ArrayList<>(
+                        Arrays.asList(readFile().split(Constants.DELIMITER)));
+                employeeList.remove(args[0].substring(1));
                 writeFile(String.join(Constants.DELIMITER, employeeList), false);
             } catch (Exception exception) {
             }
