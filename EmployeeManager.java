@@ -28,14 +28,14 @@ public class EmployeeManager {
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].contains(Constants.ADD)) {
+        } else if (args[0].startsWith(Constants.ADD)) {
             System.out.println(Constants.LOADING_DATA);
             try {
                 writeFile(Constants.APPEND_DELIMITER + args[0].substring(1), true);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].contains(Constants.SEARCH)) {
+        } else if (args[0].startsWith(Constants.SEARCH)) {
             System.out.println(Constants.LOADING_DATA);
             try {
                 String searchName = args[0].substring(1);
@@ -47,7 +47,7 @@ public class EmployeeManager {
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].contains(Constants.COUNT)) {
+        } else if (args[0].equals(Constants.COUNT)) {
             System.out.println(Constants.LOADING_DATA);
             try {
                 int wordCount = readFile().split(Constants.DELIMITER).length;
@@ -55,7 +55,7 @@ public class EmployeeManager {
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);
-        } else if (args[0].contains(Constants.UPDATE)) {
+        } else if (args[0].startsWith(Constants.UPDATE)) {
             System.out.println(Constants.LOADING_DATA);
             try {
                 String[] employees = readFile().split(Constants.DELIMITER);
@@ -69,7 +69,7 @@ public class EmployeeManager {
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_UPDATED);
-        } else if (args[0].contains(Constants.DELETE)) {
+        } else if (args[0].startsWith(Constants.DELETE)) {
             System.out.println(Constants.LOADING_DATA);
             try {
                 List<String> employeeList = new ArrayList<>(
@@ -79,6 +79,9 @@ public class EmployeeManager {
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_DELETED);
+        } else {
+            System.out.println(Constants.INVALID_ARGUMENT + args[0]);
+            System.out.println(Constants.USAGE);
         }
     }
 
