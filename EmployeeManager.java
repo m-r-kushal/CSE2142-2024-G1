@@ -38,14 +38,11 @@ public class EmployeeManager {
         } else if (args[0].contains(Constants.SEARCH)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                String[] employees = readFile().split(Constants.DELIMITER);
-                boolean found = false;
                 String searchName = args[0].substring(1);
-                for (int index = 0; index < employees.length && !found; index++) {
-                    if (employees[index].equals(searchName)) {
-                        System.out.println(Constants.EMPLOYEE_FOUND);
-                        found = true;
-                    }
+                if (Arrays.asList(readFile().split(Constants.DELIMITER)).contains(searchName)) {
+                    System.out.println(Constants.EMPLOYEE_FOUND);
+                } else {
+                    System.out.println(Constants.EMPLOYEE_NOT_FOUND);
                 }
             } catch (Exception exception) {
             }
