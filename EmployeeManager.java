@@ -50,20 +50,8 @@ public class EmployeeManager {
         } else if (args[0].contains(Constants.COUNT)) {
             System.out.println(Constants.LOADING_DATA);
             try {
-                char[] characters = readFile().toCharArray();
-                boolean inWord = false;
-                int wordCount = 0;
-                for (char character : characters) {
-                    if (character == ' ') {
-                        if (!inWord) {
-                            wordCount++;
-                            inWord = true;
-                        } else {
-                            inWord = false;
-                        }
-                    }
-                }
-                System.out.println(wordCount + Constants.WORDS_FOUND + characters.length);
+                int wordCount = readFile().split(Constants.DELIMITER).length;
+                System.out.println(wordCount + Constants.WORDS_FOUND);
             } catch (Exception exception) {
             }
             System.out.println(Constants.DATA_LOADED);

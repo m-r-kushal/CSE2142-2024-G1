@@ -22,7 +22,7 @@ public class Constants {
     public static final String DATA_DELETED = "Data Deleted.";
     public static final String EMPLOYEE_FOUND = "Employee found!";
     public static final String EMPLOYEE_NOT_FOUND = "Employee not found!";
-    public static final String WORDS_FOUND = " word(s) found ";
+    public static final String WORDS_FOUND = " word(s) found";
 
     // Value written in place of an updated employee
     public static final String UPDATED_VALUE = "Updated";
